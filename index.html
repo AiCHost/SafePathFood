@@ -1,0 +1,696 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SafePath Food - Sicurezza Alimentare Intelligente</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&display=swap');
+
+        :root {
+            --mint-50: #f0fdf4;
+            --mint-100: #dcfce7;
+            --mint-200: #bbf7d0;
+            --mint-300: #86efac;
+            --mint-400: #4ade80;
+            --mint-500: #22c55e;
+            --mint-600: #16a34a;
+            --mint-900: #14532d;
+        }
+
+        body {
+            font-family: 'Space Grotesk', sans-serif;
+            background-color: #fafafa;
+            overflow-x: hidden;
+        }
+
+        /* Organic Blob Animation */
+        .blob {
+            position: absolute;
+            filter: blur(80px);
+            z-index: -1;
+            opacity: 0.6;
+            animation: float 10s infinite ease-in-out;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translate(0, 0) scale(1); }
+            33% { transform: translate(30px, -50px) scale(1.1); }
+            66% { transform: translate(-20px, 20px) scale(0.9); }
+        }
+
+        /* Glassmorphism */
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+        }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.4);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.6);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .glass-card:hover {
+            transform: translateY(-5px);
+            background: rgba(255, 255, 255, 0.8);
+            box-shadow: 0 20px 40px -10px rgba(34, 197, 94, 0.15);
+        }
+
+        /* Scanning Animation */
+        .scan-line {
+            width: 100%;
+            height: 2px;
+            background: linear-gradient(to right, transparent, #22c55e, transparent);
+            position: absolute;
+            top: 0;
+            animation: scan 2s linear infinite;
+            box-shadow: 0 0 10px #22c55e;
+        }
+
+        @keyframes scan {
+            0% { top: 0%; opacity: 0; }
+            10% { opacity: 1; }
+            90% { opacity: 1; }
+            100% { top: 100%; opacity: 0; }
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f1f1;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #86efac;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #22c55e;
+        }
+
+        .text-gradient {
+            background: linear-gradient(135deg, #14532d 0%, #22c55e 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .feature-icon-wrapper {
+            background: linear-gradient(135deg, #dcfce7 0%, #ffffff 100%);
+        }
+    </style>
+<base target="_blank">
+</head>
+<body class="text-slate-800 antialiased selection:bg-green-200 selection:text-green-900">
+
+    <!-- Background Blobs -->
+    <div class="blob bg-green-200 w-96 h-96 rounded-full top-0 left-0 mix-blend-multiply"></div>
+    <div class="blob bg-emerald-100 w-96 h-96 rounded-full top-40 right-20 mix-blend-multiply animation-delay-2000"></div>
+    <div class="blob bg-teal-100 w-80 h-80 rounded-full bottom-20 left-20 mix-blend-multiply animation-delay-4000"></div>
+
+    <!-- Navigation -->
+    <nav class="fixed w-full z-50 top-0 transition-all duration-300" id="navbar">
+        <div class="glass-panel border-b border-white/20">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="flex justify-between items-center h-20">
+                    <div class="flex items-center gap-2 cursor-pointer group">
+                        <div class="w-10 h-10 bg-gradient-to-br from-green-400 to-emerald-600 rounded-xl flex items-center justify-center text-white shadow-lg group-hover:scale-110 transition-transform">
+                            <i data-lucide="shield-check" class="w-6 h-6"></i>
+                        </div>
+                        <span class="font-bold text-xl tracking-tight text-slate-800">SafePath<span class="text-green-600">Food</span></span>
+                    </div>
+                    
+                    <div class="hidden md:flex space-x-8">
+                        <a href="#why" class="text-slate-600 hover:text-green-600 font-medium transition-colors">Perché SafePath</a>
+                        <a href="#features" class="text-slate-600 hover:text-green-600 font-medium transition-colors">Funzionalità</a>
+                        <a href="#data" class="text-slate-600 hover:text-green-600 font-medium transition-colors">Dati EFSA</a>
+                    </div>
+
+                    <button class="bg-slate-900 text-white px-6 py-2.5 rounded-full font-medium hover:bg-green-600 transition-all duration-300 shadow-lg hover:shadow-green-500/30 flex items-center gap-2 group">
+                        Scarica App
+                        <i data-lucide="arrow-right" class="w-4 h-4 group-hover:translate-x-1 transition-transform"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="relative pt-32 pb-20 lg:pt-48 lg:pb-32 overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid lg:grid-cols-2 gap-12 items-center">
+                <div class="space-y-8 reveal-text">
+                    <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-green-100 text-green-800 text-sm font-semibold border border-green-200">
+                        <span class="relative flex h-2 w-2">
+                          <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-green-400 opacity-75"></span>
+                          <span class="relative inline-flex rounded-full h-2 w-2 bg-green-500"></span>
+                        </span>
+                        Sicurezza Alimentare 2.0
+                    </div>
+                    
+                    <h1 class="text-5xl lg:text-7xl font-bold leading-tight text-slate-900">
+                        La tua <span class="text-gradient">scelta</span> <br>
+                        è la nostra <br>
+                        <span class="relative inline-block">
+                            priorità
+                            <svg class="absolute w-full h-3 -bottom-1 left-0 text-green-400 -z-10" viewBox="0 0 100 10" preserveAspectRatio="none">
+                                <path d="M0 5 Q 50 10 100 5" stroke="currentColor" stroke-width="8" fill="none" />
+                            </svg>
+                        </span>
+                    </h1>
+                    
+                    <p class="text-xl text-slate-600 max-w-lg leading-relaxed">
+                        Trasforma il tuo smartphone in uno scudo protettivo. Scansiona, traccia e verifica la sicurezza di ogni prodotto alimentare in tempo reale.
+                    </p>
+
+                    <div class="flex flex-col sm:flex-row gap-4">
+                        <button class="px-8 py-4 bg-green-600 text-white rounded-2xl font-semibold hover:bg-green-700 transition-all shadow-xl shadow-green-500/20 flex items-center justify-center gap-3 group">
+                            <i data-lucide="smartphone" class="w-5 h-5"></i>
+                            Inizia Ora
+                        </button>
+                        <button class="px-8 py-4 bg-white text-slate-700 border border-slate-200 rounded-2xl font-semibold hover:border-green-400 hover:text-green-600 transition-all flex items-center justify-center gap-2">
+                            <i data-lucide="play-circle" class="w-5 h-5"></i>
+                            Guarda il Demo
+                        </button>
+                    </div>
+
+                    <div class="flex items-center gap-4 pt-4 text-sm text-slate-500">
+                        <div class="flex -space-x-2">
+                            <img src="https://i.pravatar.cc/100?img=1" class="w-8 h-8 rounded-full border-2 border-white" alt="User">
+                            <img src="https://i.pravatar.cc/100?img=2" class="w-8 h-8 rounded-full border-2 border-white" alt="User">
+                            <img src="https://i.pravatar.cc/100?img=3" class="w-8 h-8 rounded-full border-2 border-white" alt="User">
+                        </div>
+                        <p>Unisciti a <span class="font-bold text-slate-800">10,000+</span> utenti protetti</p>
+                    </div>
+                </div>
+
+                <!-- Interactive Phone Mockup -->
+                <div class="relative lg:h-[600px] flex items-center justify-center reveal-image">
+                    <!-- Decorative circles -->
+                    <div class="absolute inset-0 bg-gradient-to-tr from-green-100 to-transparent rounded-full blur-3xl opacity-50"></div>
+                    
+                    <!-- Phone -->
+                    <div class="relative w-[300px] h-[600px] bg-slate-900 rounded-[3rem] border-8 border-slate-800 shadow-2xl overflow-hidden transform rotate-[-5deg] hover:rotate-0 transition-transform duration-500">
+                        <!-- Notch -->
+                        <div class="absolute top-0 left-1/2 transform -translate-x-1/2 w-32 h-7 bg-slate-800 rounded-b-2xl z-20"></div>
+                        
+                        <!-- Screen Content -->
+                        <div class="h-full w-full bg-white relative overflow-hidden flex flex-col">
+                            <!-- App Header -->
+                            <div class="bg-green-50 p-6 pt-12">
+                                <div class="flex justify-between items-center mb-4">
+                                    <div>
+                                        <p class="text-xs text-green-600 font-bold uppercase tracking-wider">Benvenuto</p>
+                                        <h3 class="text-lg font-bold text-slate-800">SafePath Scanner</h3>
+                                    </div>
+                                    <div class="w-10 h-10 bg-white rounded-full shadow-sm flex items-center justify-center">
+                                        <i data-lucide="user" class="w-5 h-5 text-slate-600"></i>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Scanner Area -->
+                            <div class="flex-1 bg-slate-900 relative flex flex-col items-center justify-center p-6">
+                                <div class="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/cubes.png')] opacity-10"></div>
+                                
+                                <!-- Viewfinder -->
+                                <div class="w-48 h-48 border-2 border-green-400/50 rounded-2xl relative overflow-hidden mb-6">
+                                    <div class="absolute top-0 left-0 w-4 h-4 border-t-4 border-l-4 border-green-400"></div>
+                                    <div class="absolute top-0 right-0 w-4 h-4 border-t-4 border-r-4 border-green-400"></div>
+                                    <div class="absolute bottom-0 left-0 w-4 h-4 border-b-4 border-l-4 border-green-400"></div>
+                                    <div class="absolute bottom-0 right-0 w-4 h-4 border-b-4 border-r-4 border-green-400"></div>
+                                    
+                                    <!-- Scanning Line -->
+                                    <div class="scan-line"></div>
+                                    
+                                    <!-- Barcode Simulation -->
+                                    <div class="absolute inset-0 flex items-center justify-center opacity-50">
+                                        <div class="h-24 w-32 bg-white flex gap-1 p-1 items-center justify-center">
+                                            <div class="w-1 h-full bg-black"></div>
+                                            <div class="w-2 h-full bg-black"></div>
+                                            <div class="w-1 h-full bg-black"></div>
+                                            <div class="w-3 h-full bg-black"></div>
+                                            <div class="w-1 h-full bg-black"></div>
+                                            <div class="w-2 h-full bg-black"></div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <p class="text-green-400 text-sm font-mono animate-pulse">Scansione in corso...</p>
+                            </div>
+
+                            <!-- Bottom Nav -->
+                            <div class="bg-white p-4 flex justify-around items-center border-t border-slate-100">
+                                <i data-lucide="home" class="w-6 h-6 text-green-600"></i>
+                                <div class="w-12 h-12 bg-green-600 rounded-full flex items-center justify-center -mt-8 shadow-lg shadow-green-600/30">
+                                    <i data-lucide="scan-line" class="w-6 h-6 text-white"></i>
+                                </div>
+                                <i data-lucide="settings" class="w-6 h-6 text-slate-400"></i>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Floating Stats Card -->
+                    <div class="absolute -right-4 top-20 glass-card p-4 rounded-2xl shadow-xl animate-bounce" style="animation-duration: 3s;">
+                        <div class="flex items-center gap-3">
+                            <div class="w-10 h-10 bg-red-100 rounded-full flex items-center justify-center text-red-500">
+                                <i data-lucide="alert-triangle" class="w-5 h-5"></i>
+                            </div>
+                            <div>
+                                <p class="text-xs text-slate-500">Allerta Attiva</p>
+                                <p class="font-bold text-slate-800">Richiamo Rilevato</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Why SafePath Section (Data Driven) -->
+    <section id="why" class="py-24 relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16 reveal-text">
+                <h2 class="text-4xl font-bold text-slate-900 mb-6">Perché la Tracciabilità è <span class="text-green-600">Fondamentale</span></h2>
+                <p class="text-lg text-slate-600">Basandoci sui dati ufficiali dell'EFSA (Autorità Europea per la Sicurezza Alimentare), ti offriamo uno strumento per navigare il complesso panorama della sicurezza alimentare moderna.</p>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8">
+                <!-- Stat 1 -->
+                <div class="glass-card p-8 rounded-3xl relative overflow-hidden group">
+                    <div class="absolute top-0 right-0 w-32 h-32 bg-green-100 rounded-full -mr-16 -mt-16 transition-transform group-hover:scale-150"></div>
+                    <div class="relative z-10">
+                        <div class="w-14 h-14 bg-green-50 rounded-2xl flex items-center justify-center text-green-600 mb-6">
+                            <i data-lucide="users" class="w-7 h-7"></i>
+                        </div>
+                        <h3 class="text-5xl font-bold text-slate-900 mb-2 counter" data-target="160000">0</h3>
+                        <p class="text-slate-500 font-medium uppercase tracking-wide text-sm">Casi di intossicazione alimentare/anno in Europa</p>
+                        <div class="mt-6 h-1 w-full bg-slate-100 rounded-full overflow-hidden">
+                            <div class="h-full bg-green-500 w-3/4 rounded-full"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Stat 2 -->
+                <div class="glass-card p-8 rounded-3xl relative overflow-hidden group">
+                    <div class="absolute top-0 right-0 w-32 h-32 bg-emerald-100 rounded-full -mr-16 -mt-16 transition-transform group-hover:scale-150"></div>
+                    <div class="relative z-10">
+                        <div class="w-14 h-14 bg-emerald-50 rounded-2xl flex items-center justify-center text-emerald-600 mb-6">
+                            <i data-lucide="activity" class="w-7 h-7"></i>
+                        </div>
+                        <h3 class="text-5xl font-bold text-slate-900 mb-2">1 su 6</h3>
+                        <p class="text-slate-500 font-medium uppercase tracking-wide text-sm">Persone si ammalano ogni anno per cibo contaminato</p>
+                        <div class="mt-6 h-1 w-full bg-slate-100 rounded-full overflow-hidden">
+                            <div class="h-full bg-emerald-500 w-1/2 rounded-full"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Stat 3 -->
+                <div class="glass-card p-8 rounded-3xl relative overflow-hidden group">
+                    <div class="absolute top-0 right-0 w-32 h-32 bg-teal-100 rounded-full -mr-16 -mt-16 transition-transform group-hover:scale-150"></div>
+                    <div class="relative z-10">
+                        <div class="w-14 h-14 bg-teal-50 rounded-2xl flex items-center justify-center text-teal-600 mb-6">
+                            <i data-lucide="clock" class="w-7 h-7"></i>
+                        </div>
+                        <h3 class="text-5xl font-bold text-slate-900 mb-2 counter" data-target="48">0</h3>
+                        <p class="text-slate-500 font-medium uppercase tracking-wide text-sm">Ore per identificare la fonte di un focolaio (senza tracciabilità)</p>
+                        <div class="mt-6 h-1 w-full bg-slate-100 rounded-full overflow-hidden">
+                            <div class="h-full bg-teal-500 w-1/3 rounded-full"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="mt-16 glass-panel rounded-3xl p-8 md:p-12 flex flex-col md:flex-row items-center justify-between gap-8 reveal-text">
+                <div class="flex-1">
+                    <h4 class="text-2xl font-bold text-slate-900 mb-4">La soluzione? La tecnologia Blockchain e l'AI.</h4>
+                    <p class="text-slate-600 leading-relaxed">
+                        SafePath riduce il tempo di tracciabilità da giorni a secondi. Ogni scan aggiorna il nostro database decentralizzato, garantendo che tu riceva allerte in tempo reale prima ancora che i media ne parlino.
+                    </p>
+                </div>
+                <div class="flex-shrink-0">
+                    <div class="flex -space-x-4">
+                        <div class="w-16 h-16 rounded-full bg-green-100 border-4 border-white flex items-center justify-center text-green-600 font-bold">EFSA</div>
+                        <div class="w-16 h-16 rounded-full bg-white border-4 border-white flex items-center justify-center shadow-lg">
+                            <i data-lucide="arrow-right" class="text-slate-400"></i>
+                        </div>
+                        <div class="w-16 h-16 rounded-full bg-slate-900 border-4 border-white flex items-center justify-center text-white font-bold">AI</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="features" class="py-24 bg-white relative overflow-hidden">
+        <!-- Background Pattern -->
+        <div class="absolute inset-0 opacity-5" style="background-image: radial-gradient(#22c55e 1px, transparent 1px); background-size: 32px 32px;"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="text-center mb-20">
+                <span class="text-green-600 font-bold tracking-wider uppercase text-sm">Tecnologia Avanzata</span>
+                <h2 class="text-4xl md:text-5xl font-bold text-slate-900 mt-4 mb-6">Funzionalità Protettive</h2>
+                <p class="text-xl text-slate-600 max-w-2xl mx-auto">Un arsenale di strumenti digitali per garantire la massima sicurezza sulla tua tavola.</p>
+            </div>
+
+            <div class="grid lg:grid-cols-2 gap-16 items-center">
+                <!-- Feature 1: Scan -->
+                <div class="order-2 lg:order-1 space-y-8 reveal-left">
+                    <div class="inline-flex items-center justify-center w-16 h-16 rounded-2xl bg-green-100 text-green-600 mb-4">
+                        <i data-lucide="scan-barcode" class="w-8 h-8"></i>
+                    </div>
+                    <h3 class="text-3xl font-bold text-slate-900">Scansione Istantanea</h3>
+                    <p class="text-lg text-slate-600 leading-relaxed">
+                        Punta la fotocamera verso il codice a barre. In meno di un secondo, decodifichiamo l'intera storia del prodotto: origine degli ingredienti, data di produzione, lotto e percorso logistico.
+                    </p>
+                    
+                    <ul class="space-y-4">
+                        <li class="flex items-center gap-3">
+                            <div class="w-6 h-6 rounded-full bg-green-100 flex items-center justify-center text-green-600">
+                                <i data-lucide="check" class="w-4 h-4"></i>
+                            </div>
+                            <span class="text-slate-700">Riconoscimento OCR avanzato</span>
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <div class="w-6 h-6 rounded-full bg-green-100 flex items-center justify-center text-green-600">
+                                <i data-lucide="check" class="w-4 h-4"></i>
+                            </div>
+                            <span class="text-slate-700">Database di 50+ milioni di prodotti</span>
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <div class="w-6 h-6 rounded-full bg-green-100 flex items-center justify-center text-green-600">
+                                <i data-lucide="check" class="w-4 h-4"></i>
+                            </div>
+                            <span class="text-slate-700">Funziona offline per i dati base</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="order-1 lg:order-2 relative reveal-right">
+                    <div class="absolute inset-0 bg-gradient-to-r from-green-200 to-emerald-200 rounded-full blur-3xl opacity-30 transform rotate-12"></div>
+                    <div class="relative bg-white p-2 rounded-3xl shadow-2xl border border-slate-100">
+                        <div class="aspect-[4/3] bg-slate-50 rounded-2xl overflow-hidden relative group">
+                            <!-- Simulated Camera UI -->
+                            <div class="absolute inset-0 flex items-center justify-center">
+                                <div class="relative w-64 h-40 border-2 border-green-500 rounded-lg">
+                                    <div class="absolute -top-1 -left-1 w-4 h-4 border-t-4 border-l-4 border-green-500"></div>
+                                    <div class="absolute -top-1 -right-1 w-4 h-4 border-t-4 border-r-4 border-green-500"></div>
+                                    <div class="absolute -bottom-1 -left-1 w-4 h-4 border-b-4 border-l-4 border-green-500"></div>
+                                    <div class="absolute -bottom-1 -right-1 w-4 h-4 border-b-4 border-r-4 border-green-500"></div>
+                                    
+                                    <!-- Animated Scan -->
+                                    <div class="absolute top-0 left-0 w-full h-1 bg-green-500 shadow-[0_0_15px_rgba(34,197,94,0.8)] animate-[scan_2s_linear_infinite]"></div>
+                                </div>
+                            </div>
+                            <div class="absolute bottom-4 left-4 bg-black/50 backdrop-blur-md text-white px-3 py-1 rounded-full text-xs font-mono">
+                                CODICE: 8001234567890
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Feature 2: Alerts -->
+                <div class="order-3 relative reveal-left">
+                    <div class="absolute inset-0 bg-gradient-to-r from-red-100 to-orange-100 rounded-full blur-3xl opacity-30 transform -rotate-12"></div>
+                    <div class="relative bg-white p-6 rounded-3xl shadow-2xl border border-slate-100">
+                        <!-- Notification UI -->
+                        <div class="space-y-4">
+                            <div class="bg-red-50 border-l-4 border-red-500 p-4 rounded-r-lg shadow-sm transform transition-all hover:scale-105 cursor-pointer">
+                                <div class="flex items-start gap-3">
+                                    <i data-lucide="alert-octagon" class="w-6 h-6 text-red-500 flex-shrink-0"></i>
+                                    <div>
+                                        <h4 class="font-bold text-red-900">Allerta Richiamo</h4>
+                                        <p class="text-sm text-red-700 mt-1">Prodotto "X" Lotto 442A richiamato per rischio Salmonella.</p>
+                                        <span class="text-xs text-red-400 mt-2 block">2 minuti fa</span>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="bg-green-50 border-l-4 border-green-500 p-4 rounded-r-lg shadow-sm opacity-60">
+                                <div class="flex items-start gap-3">
+                                    <i data-lucide="check-circle-2" class="w-6 h-6 text-green-500 flex-shrink-0"></i>
+                                    <div>
+                                        <h4 class="font-bold text-green-900">Prodotto Verificato</h4>
+                                        <p class="text-sm text-green-700 mt-1">Latte Bio scansionato. Origine: Val di Fiemme.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="order-4 space-y-8 reveal-right">
+                    <div class="inline-flex items-center justify-center w-16 h-16 rounded-2xl bg-red-100 text-red-600 mb-4">
+                        <i data-lucide="bell-ring" class="w-8 h-8"></i>
+                    </div>
+                    <h3 class="text-3xl font-bold text-slate-900">Avvisi Richiami in Tempo Reale</h3>
+                    <p class="text-lg text-slate-600 leading-relaxed">
+                        Non aspettare le news. Il nostro sistema è connesso direttamente ai portali ufficiali del Ministero della Salute e RASFF (Rapid Alert System). Se hai un prodotto pericoloso in dispensa, lo sai immediatamente.
+                    </p>
+                    
+                    <div class="grid grid-cols-2 gap-4">
+                        <div class="p-4 bg-slate-50 rounded-xl border border-slate-100">
+                            <div class="text-3xl font-bold text-slate-900 mb-1">0.3s</div>
+                            <div class="text-sm text-slate-500">Tempo di notifica</div>
+                        </div>
+                        <div class="p-4 bg-slate-50 rounded-xl border border-slate-100">
+                            <div class="text-3xl font-bold text-slate-900 mb-1">99.9%</div>
+                            <div class="text-sm text-slate-500">Affidabilità dati</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="py-24 relative overflow-hidden">
+        <div class="absolute inset-0 bg-slate-900"></div>
+        <div class="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/carbon-fibre.png')] opacity-20"></div>
+        
+        <!-- Gradient Orbs -->
+        <div class="absolute top-0 left-1/4 w-96 h-96 bg-green-500 rounded-full mix-blend-overlay filter blur-[100px] opacity-20 animate-pulse"></div>
+        <div class="absolute bottom-0 right-1/4 w-96 h-96 bg-emerald-500 rounded-full mix-blend-overlay filter blur-[100px] opacity-20 animate-pulse" style="animation-delay: 1s;"></div>
+
+        <div class="max-w-4xl mx-auto px-4 text-center relative z-10">
+            <h2 class="text-4xl md:text-6xl font-bold text-white mb-8 tracking-tight">Pronto a proteggere <br>la tua famiglia?</h2>
+            <p class="text-xl text-slate-300 mb-12 max-w-2xl mx-auto">
+                Scarica SafePath Food oggi e unisciti alla rivoluzione della sicurezza alimentare trasparente.
+            </p>
+            
+            <div class="flex flex-col sm:flex-row justify-center gap-6">
+                <button class="group relative px-8 py-4 bg-white text-slate-900 rounded-xl font-bold text-lg hover:bg-green-50 transition-all flex items-center justify-center gap-3 shadow-[0_0_20px_rgba(255,255,255,0.3)]">
+                    <i data-lucide="apple" class="w-6 h-6"></i>
+                    <div class="text-left">
+                        <div class="text-xs font-normal text-slate-500">Scarica su</div>
+                        <div>App Store</div>
+                    </div>
+                </button>
+                
+                <button class="group relative px-8 py-4 bg-transparent border border-slate-600 text-white rounded-xl font-bold text-lg hover:bg-slate-800 transition-all flex items-center justify-center gap-3">
+                    <i data-lucide="play" class="w-6 h-6"></i>
+                    <div class="text-left">
+                        <div class="text-xs font-normal text-slate-400">Disponibile su</div>
+                        <div>Google Play</div>
+                    </div>
+                </button>
+            </div>
+            
+            <p class="mt-8 text-slate-500 text-sm">Nessuna carta di credito richiesta. Piano base sempre gratuito.</p>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-white border-t border-slate-100 pt-16 pb-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid md:grid-cols-4 gap-12 mb-12">
+                <div class="col-span-1 md:col-span-2">
+                    <div class="flex items-center gap-2 mb-6">
+                        <div class="w-8 h-8 bg-green-600 rounded-lg flex items-center justify-center text-white">
+                            <i data-lucide="shield-check" class="w-5 h-5"></i>
+                        </div>
+                        <span class="font-bold text-xl text-slate-800">SafePath<span class="text-green-600">Food</span></span>
+                    </div>
+                    <p class="text-slate-500 max-w-sm">
+                        Tecnologia all'avanguardia al servizio della salute pubblica. Per un futuro dove la sicurezza alimentare è un diritto, non un privilegio.
+                    </p>
+                </div>
+                
+                <div>
+                    <h4 class="font-bold text-slate-900 mb-6">Prodotto</h4>
+                    <ul class="space-y-4 text-slate-600">
+                        <li><a href="#" class="hover:text-green-600 transition-colors">Funzionalità</a></li>
+                        <li><a href="#" class="hover:text-green-600 transition-colors">Integrazioni</a></li>
+                        <li><a href="#" class="hover:text-green-600 transition-colors">Aggiornamenti</a></li>
+                        <li><a href="#" class="hover:text-green-600 transition-colors">API per Aziende</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="font-bold text-slate-900 mb-6">Azienda</h4>
+                    <ul class="space-y-4 text-slate-600">
+                        <li><a href="#" class="hover:text-green-600 transition-colors">Chi Siamo</a></li>
+                        <li><a href="#" class="hover:text-green-600 transition-colors">Blog</a></li>
+                        <li><a href="#" class="hover:text-green-600 transition-colors">Careers</a></li>
+                        <li><a href="#" class="hover:text-green-600 transition-colors">Contatti</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="border-t border-slate-100 pt-8 flex flex-col md:flex-row justify-between items-center gap-4">
+                <p class="text-slate-400 text-sm">© 2024 SafePath Food Technologies. Tutti i diritti riservati.</p>
+                <div class="flex gap-6">
+                    <a href="#" class="text-slate-400 hover:text-green-600 transition-colors"><i data-lucide="twitter" class="w-5 h-5"></i></a>
+                    <a href="#" class="text-slate-400 hover:text-green-600 transition-colors"><i data-lucide="linkedin" class="w-5 h-5"></i></a>
+                    <a href="#" class="text-slate-400 hover:text-green-600 transition-colors"><i data-lucide="instagram" class="w-5 h-5"></i></a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Initialize Lucide Icons
+        lucide.createIcons();
+
+        // GSAP Animations
+        gsap.registerPlugin(ScrollTrigger);
+
+        // Navbar scroll effect
+        window.addEventListener('scroll', () => {
+            const nav = document.getElementById('navbar');
+            if (window.scrollY > 50) {
+                nav.classList.add('shadow-sm');
+            } else {
+                nav.classList.remove('shadow-sm');
+            }
+        });
+
+        // Reveal Text Animation
+        gsap.utils.toArray('.reveal-text').forEach(element => {
+            gsap.fromTo(element, 
+                { opacity: 0, y: 50 },
+                {
+                    opacity: 1,
+                    y: 0,
+                    duration: 1,
+                    ease: "power3.out",
+                    scrollTrigger: {
+                        trigger: element,
+                        start: "top 85%",
+                    }
+                }
+            );
+        });
+
+        // Reveal Image/Elements
+        gsap.utils.toArray('.reveal-image').forEach(element => {
+            gsap.fromTo(element,
+                { opacity: 0, scale: 0.9, rotation: -5 },
+                {
+                    opacity: 1,
+                    scale: 1,
+                    rotation: 0,
+                    duration: 1.2,
+                    ease: "elastic.out(1, 0.75)",
+                    scrollTrigger: {
+                        trigger: element,
+                        start: "top 80%",
+                    }
+                }
+            );
+        });
+
+        // Left/Right Reveals
+        gsap.utils.toArray('.reveal-left').forEach(element => {
+            gsap.fromTo(element,
+                { opacity: 0, x: -50 },
+                {
+                    opacity: 1,
+                    x: 0,
+                    duration: 1,
+                    ease: "power3.out",
+                    scrollTrigger: {
+                        trigger: element,
+                        start: "top 80%",
+                    }
+                }
+            );
+        });
+
+        gsap.utils.toArray('.reveal-right').forEach(element => {
+            gsap.fromTo(element,
+                { opacity: 0, x: 50 },
+                {
+                    opacity: 1,
+                    x: 0,
+                    duration: 1,
+                    ease: "power3.out",
+                    scrollTrigger: {
+                        trigger: element,
+                        start: "top 80%",
+                    }
+                }
+            );
+        });
+
+        // Counter Animation
+        const counters = document.querySelectorAll('.counter');
+        counters.forEach(counter => {
+            const target = +counter.getAttribute('data-target');
+            gsap.to(counter, {
+                innerHTML: target,
+                duration: 2,
+                snap: { innerHTML: 1 },
+                scrollTrigger: {
+                    trigger: counter,
+                    start: "top 85%",
+                }
+            });
+        });
+
+        // Smooth Scroll for Anchor Links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Interactive Tilt Effect for Cards
+        document.querySelectorAll('.glass-card').forEach(card => {
+            card.addEventListener('mousemove', (e) => {
+                const rect = card.getBoundingClientRect();
+                const x = e.clientX - rect.left;
+                const y = e.clientY - rect.top;
+                
+                const centerX = rect.width / 2;
+                const centerY = rect.height / 2;
+                
+                const rotateX = (y - centerY) / 20;
+                const rotateY = (centerX - x) / 20;
+                
+                card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateY(-5px)`;
+            });
+            
+            card.addEventListener('mouseleave', () => {
+                card.style.transform = 'perspective(1000px) rotateX(0) rotateY(0) translateY(0)';
+            });
+        });
+    </script>
+</body>
+</html>
